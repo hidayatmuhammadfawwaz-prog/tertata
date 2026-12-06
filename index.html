@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1A464F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tertata">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Tertata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #1A464F; overflow: hidden; }
+  #aplikasi { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #F3F5F4; }
+  #splash {
+    position: fixed; inset: 0; z-index: 2;
+    background: #1A464F url("splash.jpg") center / cover no-repeat;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    padding-bottom: max(14vh, env(safe-area-inset-bottom));
+    transition: opacity .5s ease, visibility .5s;
+    font-family: Tajawal, system-ui, sans-serif; color: #fff;
+  }
+  #splash.hilang { opacity: 0; visibility: hidden; }
+  #splash b { font-size: 30px; letter-spacing: .5px; }
+  #splash span { font-size: 15px; opacity: .85; margin-top: 4px; }
+  .putar { width: 26px; height: 26px; margin-top: 22px; border-radius: 50%;
+    border: 3px solid rgba(255,255,255,.3); border-top-color: #E5B654; animation: putar 1s linear infinite; }
+  @keyframes putar { to { transform: rotate(360deg); } }
+  #luring { display: none; position: fixed; inset: 0; z-index: 3; background: #1A464F; color: #fff;
+    font-family: Tajawal, system-ui, sans-serif; text-align: center; align-items: center; justify-content: center; padding: 24px; }
+  #luring.tampil { display: flex; }
+  #luring button { margin-top: 14px; background: #E5B654; color: #1A464F; border: 0; border-radius: 10px; padding: 10px 22px; font: inherit; font-weight: 700; }
+</style>
+</head>
+<body>
+<iframe id="aplikasi" title="Tertata" allow="clipboard-write; fullscreen"></iframe>
+
+<div id="splash">
+  <b>Tertata</b>
+  <span>Hidup rapi, hati tenang</span>
+  <div class="putar"></div>
+</div>
+
+<div id="luring">
+  <div>
+    <b style="font-size:20px">Tidak ada koneksi internet</b>
+    <p style="opacity:.85">Tertata butuh internet. Periksa sambungan, lalu coba lagi.</p>
+    <button onclick="location.reload()">Coba lagi</button>
+  </div>
+</div>
+
+<script>
+  /* Alamat Tertata (Apps Script). Ganti hanya jika URL penerapan Tertata berubah. */
+  var URL_TERTATA = 'https://script.google.com/macros/s/AKfycbwsyD8C5l32dONWOc3XL-dJ9aWCb1-0m5WkmjnsyrIDmf3gLEQdv5Bj6BU5dx6-XZar8Q/exec';
+
+  var splash = document.getElementById('splash');
+  var frame = document.getElementById('aplikasi');
+  var mulai = Date.now();
+
+  function sembunyikanSplash() {
+    var sisa = Math.max(0, 1200 - (Date.now() - mulai));
+    setTimeout(function () { splash.classList.add('hilang'); }, sisa);
+  }
+
+  if (!navigator.onLine) {
+    document.getElementById('luring').classList.add('tampil');
+  } else {
+    frame.addEventListener('load', sembunyikanSplash);
+    /* Cadangan: splash tetap hilang walau event load tidak terbaca */
+    setTimeout(sembunyikanSplash, 9000);
+    frame.src = URL_TERTATA + location.search;
+  }
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+</script>
+</body>
+</html>
