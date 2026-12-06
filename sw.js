@@ -1,5 +1,5 @@
 /* Menyimpan kerangka aplikasi agar cepat dibuka. Isi Tertata tetap diambil langsung dari internet. */
-const VERSI = 'tertata-v1';
+const VERSI = 'tertata-v2';
 const BERKAS = ['./', 'index.html', 'manifest.webmanifest', 'splash.jpg', 'favicon.png', 'ikon-192.png', 'ikon-512.png', 'ikon-maskable-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
