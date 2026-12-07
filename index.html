@@ -12,23 +12,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="tertata-favicon.png">
+<link rel="apple-touch-icon" href="tertata-apple-touch.png">
 <style>
   html, body { margin: 0; height: 100%; background: #1A464F; overflow: hidden; }
   #aplikasi { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #F3F5F4; }
   #splash {
     position: fixed; inset: 0; z-index: 2;
-    background: #1A464F url("splash.jpg") center / cover no-repeat;
-    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-    padding-bottom: max(14vh, env(safe-area-inset-bottom));
-    transition: opacity .5s ease, visibility .5s;
-    font-family: Tajawal, system-ui, sans-serif; color: #fff;
+    background: radial-gradient(circle at 50% 42%, #2E6D6E 0%, #1A464F 55%, #143A40 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px; transition: opacity .5s ease, visibility .5s;
+    font-family: Tajawal, system-ui, sans-serif; color: #fff; text-align: center;
   }
   #splash.hilang { opacity: 0; visibility: hidden; }
-  #splash b { font-size: 30px; letter-spacing: .5px; }
-  #splash span { font-size: 15px; opacity: .85; margin-top: 4px; }
-  .putar { width: 26px; height: 26px; margin-top: 22px; border-radius: 50%;
+  #splash img { width: clamp(120px, 34vmin, 180px); height: auto; aspect-ratio: 1;
+    filter: drop-shadow(0 12px 24px rgba(0,0,0,.35)); margin-bottom: 18px; animation: muncul .6s cubic-bezier(.2,.8,.2,1) both; }
+  #splash b { font-size: clamp(24px, 6vmin, 32px); letter-spacing: .3px; }
+  #splash span { font-size: clamp(13px, 3vmin, 16px); opacity: .85; margin-top: 4px; }
+  @keyframes muncul { from { opacity: 0; transform: scale(.92); } }
+  .putar { width: 24px; height: 24px; margin-top: 24px; border-radius: 50%;
     border: 3px solid rgba(255,255,255,.3); border-top-color: #E5B654; animation: putar 1s linear infinite; }
   @keyframes putar { to { transform: rotate(360deg); } }
   #luring { display: none; position: fixed; inset: 0; z-index: 3; background: #1A464F; color: #fff;
@@ -41,6 +43,7 @@
 <iframe id="aplikasi" title="Tertata" allow="clipboard-write; fullscreen"></iframe>
 
 <div id="splash">
+  <img src="tertata-logo-splash.png" alt="">
   <b>Tertata</b>
   <span>Hidup rapi, hati tenang</span>
   <div class="putar"></div>

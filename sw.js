@@ -1,6 +1,6 @@
 /* Menyimpan kerangka aplikasi agar cepat dibuka. Isi Tertata tetap diambil langsung dari internet. */
-const VERSI = 'tertata-v2';
-const BERKAS = ['./', 'index.html', 'manifest.webmanifest', 'splash.jpg', 'favicon.png', 'ikon-192.png', 'ikon-512.png', 'ikon-maskable-512.png', 'apple-touch-icon.png'];
+const VERSI = 'tertata-v3';
+const BERKAS = ['./', 'index.html', 'manifest.webmanifest', 'tertata-logo-splash.png', 'tertata-favicon.png', 'tertata-ikon-192.png', 'tertata-ikon-512.png', 'tertata-ikon-maskable-512.png', 'tertata-apple-touch.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSI).then(c => c.addAll(BERKAS)).then(() => self.skipWaiting()));
